@@ -99,3 +99,15 @@ public class Cache<T> {
         end = (end - 1 + maxSize) % maxSize;
     }
 }
+public T getFirst() {
+    if (isEmpty()) {
+        return null;
+    }
+    return items[start];
+}
+public T getLast() {
+    if (isEmpty()) {
+        return null;
+    }
+    return items[(end - 1 + maxSize) % maxSize];
+}
