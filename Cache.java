@@ -23,14 +23,30 @@ public class Cache<T> {
             }
             
             if (size < maxSize) {
-                // Кэш еще не заполнен
+        
                 items[end] = item;
                 end = (end + 1) % maxSize;
                 size++;
             } else {
-                // Кэш заполнен - перезаписываем самый старый элемент
+                
                 items[end] = item;
                 start = (start + 1) % maxSize;
                 end = (end + 1) % maxSize;
             }
         }
+    private int toPhysicalIndex(int logicalIndex) {
+        if (logicalIndex < 0 || logicalIndex >= size) {
+            throw new IndexOutOfBoundsException("Неверный индекс: " + logicalIndex);
+        }
+        return (start + logicalIndex) % maxSize;
+    }
+    public int size() {
+        return size;
+    }
+    public int getMaxSize() {
+        return maxSize;
+    }
+    public boolean isEmpty() {
+        return size == 0;
+    }
+}
