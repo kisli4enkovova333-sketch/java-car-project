@@ -99,15 +99,21 @@ public class Cache<T> {
         end = (end - 1 + maxSize) % maxSize;
     }
 }
-public T getFirst() {
-    if (isEmpty()) {
-        return null;
+    public T getFirst() {
+        if (isEmpty()) {
+            return null;
+        }
+        return items[start];
     }
-    return items[start];
-}
-public T getLast() {
-    if (isEmpty()) {
-        return null;
+    public T getLast() {
+        if (isEmpty()) {
+            return null;
+        }
+        return items[(end - 1 + maxSize) % maxSize];
     }
-    return items[(end - 1 + maxSize) % maxSize];
-}
+    public T getItemByIndex(int logicalIndex) {
+        if (logicalIndex < 0 || logicalIndex >= size) {
+            return null;
+        }
+        return items[toPhysicalIndex(logicalIndex)];
+    }
