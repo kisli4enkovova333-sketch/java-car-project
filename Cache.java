@@ -49,4 +49,53 @@ public class Cache<T> {
     public boolean isEmpty() {
         return size == 0;
     }
+    public boolean exists(T item) {
+    if (item == null) {
+        return false;
+    }
+    
+    for (int i = 0; i < size; i++) {
+        int physicalIndex = toPhysicalIndex(i);
+        if (item.equals(items[physicalIndex])) {
+            return true;
+        }
+    }
+    return false;
+}
+    public boolean remove(T item) {
+        if (item == null || isEmpty()) {
+            return false;
+        }
+        
+        
+        for (int i = 0; i < size; i++) {
+            int physicalIndex = toPhysicalIndex(i);
+            if (item.equals(items[physicalIndex])) {
+                
+                removeAtLogicalIndex(i);
+                return true;
+            }
+        }
+        
+        return false;
+    }
+
+    private void removeAtLogicalIndex(int logicalIndex) {
+        if (logicalIndex < 0 || logicalIndex >= size) {
+            throw new IndexOutOfBoundsException("Invalid logical index: " + logicalIndex);
+        }
+        
+        
+        for (int i = logicalIndex; i < size - 1; i++) {
+            int current = toPhysicalIndex(i);
+            int next = toPhysicalIndex(i + 1);
+            items[current] = items[next];
+        }
+        
+        
+        int lastIndex = toPhysicalIndex(size - 1);
+        items[lastIndex] = null;
+        size--;
+        end = (end - 1 + maxSize) % maxSize;
+    }
 }
