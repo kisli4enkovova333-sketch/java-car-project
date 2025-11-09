@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class Cache<T> {
     private final T[] items;
     private final int maxSize;
@@ -14,4 +16,21 @@ public class Cache<T> {
         this.start = 0;
         this.end = 0;
     }
-}
+
+    public void add(T item) {
+            if (item == null) {
+                throw new IllegalArgumentException("Элемент не может быть null");
+            }
+            
+            if (size < maxSize) {
+                // Кэш еще не заполнен
+                items[end] = item;
+                end = (end + 1) % maxSize;
+                size++;
+            } else {
+                // Кэш заполнен - перезаписываем самый старый элемент
+                items[end] = item;
+                start = (start + 1) % maxSize;
+                end = (end + 1) % maxSize;
+            }
+        }
